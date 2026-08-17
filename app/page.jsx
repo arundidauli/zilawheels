@@ -30,6 +30,8 @@ import {
   HelpCircle,
   Search
 } from 'lucide-react';
+import activaImage from '../public/honda_activa_6g.jpg';
+import splendorImage from '../public/hero_splendor_plus.jpg';
 
 // Configurable Constants
 const SUPPORT_PHONE = "919876543210";
@@ -41,7 +43,7 @@ const VEHICLES = [
     name: 'Honda Activa 6G',
     category: 'scooty',
     typeLabel: 'Scooty',
-    image: '/honda_activa_6g.jpg',
+    image: activaImage,
     hourlyRate: 40,
     dailyRate: 350,
     deposit: 500,
@@ -55,7 +57,7 @@ const VEHICLES = [
     name: 'Hero Splendor Plus',
     category: 'bike',
     typeLabel: 'Commuter Bike',
-    image: '/hero_splendor_plus.jpg',
+    image: splendorImage,
     hourlyRate: 45,
     dailyRate: 380,
     deposit: 500,
@@ -179,10 +181,13 @@ const FAQS = [
   }
 ];
 
-// Base path helper for GitHub Pages static deployments (resolves at build-time using injected env variable)
+// Base path helper for GitHub Pages static deployments (handles imported static image objects or string URLs)
 const getImagePath = (img) => {
+  if (img && typeof img === 'object' && img.src) {
+    return img.src; // Next.js automatically prefixes this static media asset with the correct basePath at build time!
+  }
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
-  return img.startsWith('/') ? `${basePath}${img}` : img;
+  return typeof img === 'string' && img.startsWith('/') ? `${basePath}${img}` : img;
 };
 
 export default function ZilaWheelsApp() {
