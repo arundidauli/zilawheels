@@ -179,6 +179,14 @@ const FAQS = [
   }
 ];
 
+// Base path helper for GitHub Pages static deployments
+const getImagePath = (img) => {
+  if (typeof window === 'undefined') return img;
+  const isGhPages = window.location.pathname.startsWith('/zilawheels');
+  const basePath = isGhPages ? '/zilawheels' : '';
+  return img.startsWith('/') ? `${basePath}${img}` : img;
+};
+
 export default function ZilaWheelsApp() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedHub, setSelectedHub] = useState('moradabad-station');
@@ -532,7 +540,7 @@ export default function ZilaWheelsApp() {
                     {/* Image container: Curve Fitted, Overflow hidden */}
                     <div className="image-container-safe h-44 w-full mb-5">
                       <img 
-                        src={vehicle.image} 
+                        src={getImagePath(vehicle.image)} 
                         alt={`${vehicle.name} Rental - ZilaWheels`}
                         className="w-full h-full object-cover image-zoom-effect rounded-2xl"
                       />
