@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   basePath: process.env.GITHUB_ACTIONS ? "/zilawheels" : "",
+  env: {
+    NEXT_PUBLIC_BASE_PATH: process.env.GITHUB_ACTIONS ? "/zilawheels" : "",
+  },
 };
 
 export default nextConfig;

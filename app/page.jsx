@@ -179,11 +179,9 @@ const FAQS = [
   }
 ];
 
-// Base path helper for GitHub Pages static deployments
+// Base path helper for GitHub Pages static deployments (resolves at build-time using injected env variable)
 const getImagePath = (img) => {
-  if (typeof window === 'undefined') return img;
-  const isGhPages = window.location.pathname.startsWith('/zilawheels');
-  const basePath = isGhPages ? '/zilawheels' : '';
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
   return img.startsWith('/') ? `${basePath}${img}` : img;
 };
 
